@@ -1,0 +1,190 @@
+/**CSS Reset**/
+* {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  display: inline-block;
+}
+
+button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+body {
+    font-size: 1.6rem;
+    font-family: "Courier New", Courier, monospace;
+}
+/**CSS Reset**/
+
+.container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+background-color: #e5e5f7;
+opacity: 0.8;
+background-image: radial-gradient(circle at center center, rgba(129,131,183,1), #e5e5f7), 
+repeating-radial-gradient(circle at center center, rgba(129,131,183,1), rgba(129,131,183,1), 37px, transparent 74px, transparent 37px);
+background-blend-mode: multiply;
+}
+
+
+.card{
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem;
+  min-width: 35rem;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 0 0.5rem rgba(0 ,0 ,0 ,0.6);
+}
+
+.lights-control{
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: absolute;
+  top: 2rem;
+}
+
+.lights-label{
+  width: 3.2rem;
+  height: 1.2rem;
+  border-radius: 1.5rem;
+  background-color: #000;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  padding: 0.25rem 0.3rem;
+}
+
+.lights-label::after{
+  content: "";
+  display: block;
+  width: 0.7rem;
+  height: 0.7rem;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: 0.5s;
+}
+
+.lights-input{
+  display: none;
+}
+
+.lights-input:checked + .lights-label{
+  background-color: #ffffff;
+}
+
+
+.lights-input:checked + .lights-label::after{
+  transform: translateX(1.9rem);
+  background-color: #4f854f;
+}
+
+
+.lights{
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  z-index: 2;
+  transition: all 0.4s;
+}
+
+@keyframes party {
+
+  from{
+fill:#FF1111;
+  }
+
+  to{
+fill:#F3EA19;
+  }
+}
+.buld-even{
+
+  animation: party 0.45s infinite alternate-reverse;
+
+}
+
+.buld-odd{
+animation: party 0.45s infinite alternate;
+}
+
+.container:has(.lights-input:checked) .lights{
+opacity: 1;
+visibility: visible;
+}
+
+
+
+.top{
+  height: 10rem;
+  background-color: #e5e5f7;
+opacity: 0.8;
+background-image: linear-gradient(-45deg, #e5e5f7, #e5e5f7 50%, rgba(129,131,183,1) 50%, rgba(129,131,183,1));
+background-size: 39px 39px;
+}
+
+.middle{
+  text-align: center;
+  margin-top: -6rem;
+  z-index: 1;
+}
+
+.pic{
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  border: 0.4rem solid #ffffff;
+}
+
+.title{
+  font-size: 2.2rem;
+}
+
+.profession{
+  font-size: 1.4rem;
+}
+
+
+.bottom{
+  display: flex;
+  margin-top: 3rem;
+  border-top: 0.1rem solid #c4c4c4;
+}
+
+.column{
+  flex: 1;
+  padding: 1.8rem;
+  text-align: center;
+}
+
+.column:nth-child(2){
+  border-right: 0.1rem solid #c4c4c4;
+  border-left:  0.1rem solid #c4c4c4;
+}
+.icon{
+  width: 2rem;
+  height: 2rem;
+}
+
+.username{
+  font-size: 1.1rem;
+}
